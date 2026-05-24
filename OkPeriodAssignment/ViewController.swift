@@ -31,10 +31,10 @@ extension ViewController: AuthWelcomeViewDelegate {
     }
     
     func didTapEmailSignIn() {
-        print("Triggering Email OTP flow...")
-        // Next step will push the Email/OTP input screen from here
+        // For verification purposes, we'll pass a mock target email string forward
+        let otpVC = OTPVerificationViewController(email: "naushad@email.com")
+        navigationController?.pushViewController(otpVC, animated: true)
     }
-    
     func didTapCreateAccount() {
         print("Redirecting to signup...")
     }
