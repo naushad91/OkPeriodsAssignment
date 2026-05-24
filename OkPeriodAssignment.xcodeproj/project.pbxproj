@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		8719DA3C2FC384930011B7FA /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 8719DA3B2FC384930011B7FA /* FirebaseAuth */; };
 		8719DA3E2FC384930011B7FA /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8719DA3D2FC384930011B7FA /* FirebaseCore */; };
+		8719DA5D2FC3A8DE0011B7FA /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 8719DA5C2FC3A8DE0011B7FA /* GoogleSignIn */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +44,7 @@
 			files = (
 				8719DA3E2FC384930011B7FA /* FirebaseCore in Frameworks */,
 				8719DA3C2FC384930011B7FA /* FirebaseAuth in Frameworks */,
+				8719DA5D2FC3A8DE0011B7FA /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -87,6 +89,7 @@
 			packageProductDependencies = (
 				8719DA3B2FC384930011B7FA /* FirebaseAuth */,
 				8719DA3D2FC384930011B7FA /* FirebaseCore */,
+				8719DA5C2FC3A8DE0011B7FA /* GoogleSignIn */,
 			);
 			productName = OkPeriodAssignment;
 			productReference = 8719DA202FC382030011B7FA /* OkPeriodAssignment.app */;
@@ -118,6 +121,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				8719DA3A2FC384930011B7FA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8719DA5B2FC3A8DE0011B7FA /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8719DA212FC382030011B7FA /* Products */;
@@ -367,6 +371,14 @@
 				minimumVersion = 12.13.0;
 			};
 		};
+		8719DA5B2FC3A8DE0011B7FA /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -379,6 +391,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 8719DA3A2FC384930011B7FA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
+		};
+		8719DA5C2FC3A8DE0011B7FA /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8719DA5B2FC3A8DE0011B7FA /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

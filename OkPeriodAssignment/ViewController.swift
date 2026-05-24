@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseAuth
 
 class ViewController: UIViewController {
 
@@ -26,16 +27,38 @@ class ViewController: UIViewController {
 extension ViewController: AuthWelcomeViewDelegate {
     
     func didTapGoogleSignIn() {
-        print("Triggering Google Auth flow...")
-        // Next step will integrate Firebase Google sign-in logic here
+        print("Starting Google Auth process...")
+        
+        // Pass our view controller context into the service to present the web popup safely
+        OKAuthService.shared.signInWithGoogle(presentingViewController: self) { [weak self] result in
+            guard let self = self else { return }
+            
+            switch result {
+            case .success(let authResult):
+                let userEmail = authResult.user.email ?? "Unknown User"
+                print("🎉 Firebase Connection Successful! Signed in as: \(userEmail)")
+                
+                // Show a clean success layout response alert
+                let alert = UIAlertController(title: "Success!", message: "Successfully logged into Firebase as \(userEmail)", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "Awesome", style: .default))
+                self.present(alert, animated: true)
+                
+            case .failure(let error):
+                print("❌ Google Sign-In Error: \(error.localizedDescription)")
+                
+                let alert = UIAlertController(title: "Auth Failed", message: error.localizedDescription, preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                self.present(alert, animated: true)
+            }
+        }
     }
     
     func didTapEmailSignIn() {
-        // route safely to our new Email Entry workflow screen
         let emailInputVC = EmailInputViewController()
         navigationController?.pushViewController(emailInputVC, animated: true)
     }
+    
     func didTapCreateAccount() {
-        print("Redirecting to signup...")
+        print("Create account tapped...")
     }
 }
