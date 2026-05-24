@@ -31,9 +31,9 @@ extension ViewController: AuthWelcomeViewDelegate {
     }
     
     func didTapEmailSignIn() {
-        // For verification purposes, we'll pass a mock target email string forward
-        let otpVC = OTPVerificationViewController(email: "naushad@email.com")
-        navigationController?.pushViewController(otpVC, animated: true)
+        // route safely to our new Email Entry workflow screen
+        let emailInputVC = EmailInputViewController()
+        navigationController?.pushViewController(emailInputVC, animated: true)
     }
     func didTapCreateAccount() {
         print("Redirecting to signup...")
