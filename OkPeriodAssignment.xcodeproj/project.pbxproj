@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8719DA3C2FC384930011B7FA /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 8719DA3B2FC384930011B7FA /* FirebaseAuth */; };
+		8719DA3E2FC384930011B7FA /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8719DA3D2FC384930011B7FA /* FirebaseCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		8719DA202FC382030011B7FA /* OkPeriodAssignment.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OkPeriodAssignment.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +41,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8719DA3E2FC384930011B7FA /* FirebaseCore in Frameworks */,
+				8719DA3C2FC384930011B7FA /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +85,8 @@
 			);
 			name = OkPeriodAssignment;
 			packageProductDependencies = (
+				8719DA3B2FC384930011B7FA /* FirebaseAuth */,
+				8719DA3D2FC384930011B7FA /* FirebaseCore */,
 			);
 			productName = OkPeriodAssignment;
 			productReference = 8719DA202FC382030011B7FA /* OkPeriodAssignment.app */;
@@ -107,6 +116,9 @@
 			);
 			mainGroup = 8719DA172FC382030011B7FA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8719DA3A2FC384930011B7FA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8719DA212FC382030011B7FA /* Products */;
 			projectDirPath = "";
@@ -345,6 +357,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8719DA3A2FC384930011B7FA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8719DA3B2FC384930011B7FA /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8719DA3A2FC384930011B7FA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		8719DA3D2FC384930011B7FA /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8719DA3A2FC384930011B7FA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8719DA182FC382030011B7FA /* Project object */;
 }
