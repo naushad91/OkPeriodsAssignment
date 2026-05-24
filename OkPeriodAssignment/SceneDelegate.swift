@@ -16,13 +16,26 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
         let window = UIWindow(windowScene: windowScene)
-        // Wrap our ViewController inside a NavigationController for future flows
-        let rootVC = ViewController()
-        let navigationController = UINavigationController(rootViewController: rootVC)
         
-        window.rootViewController = navigationController
+        // 1. Instantiate the Splash Screen ViewController container natively
+        let splashVC = UIViewController()
+        splashVC.view = SplashScreenView()
+        
+        window.rootViewController = splashVC
         self.window = window
         window.makeKeyAndVisible()
+        
+        // 2. Simulate standard app bootstrapping logic (e.g., 2.5 seconds), then route cleanly to your welcome auth screen
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+            let mainAuthVC = ViewController() // This is your main Welcome screen VC
+            let navigationController = UINavigationController(rootViewController: mainAuthVC)
+            
+            // Professional fade transition cross-dissolve effect
+            navigationController.modalTransitionStyle = .crossDissolve
+            navigationController.modalPresentationStyle = .fullScreen
+            
+            splashVC.present(navigationController, animated: true, completion: nil)
+        }
     }
     func sceneDidDisconnect(_ scene: UIScene) {
         // Called as the scene is being released by the system.
