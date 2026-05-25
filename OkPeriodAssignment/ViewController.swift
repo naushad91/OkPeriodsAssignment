@@ -30,7 +30,7 @@ extension ViewController: AuthWelcomeViewDelegate {
         print("Starting Google Auth process...")
         
         // Pass our view controller context into the service to present the web popup safely
-        OKAuthService.shared.signInWithGoogle(presentingViewController: self) { [weak self] result in
+        OKAuthService.shared.signInWithGoogle(from: self) { [weak self] (result: Result<AuthDataResult, Error>) in
             guard let self = self else { return }
             
             switch result {
@@ -62,3 +62,4 @@ extension ViewController: AuthWelcomeViewDelegate {
         print("Create account tapped...")
     }
 }
+

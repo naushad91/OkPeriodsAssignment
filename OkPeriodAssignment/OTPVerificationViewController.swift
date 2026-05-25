@@ -7,6 +7,7 @@
 
 
 import UIKit
+import FirebaseAuth
 
 final class OTPVerificationViewController: UIViewController {
     
@@ -39,11 +40,25 @@ final class OTPVerificationViewController: UIViewController {
 // MARK: - Layout Actions Implementation
 extension OTPVerificationViewController: OTPVerificationViewDelegate {
     
-    func didTapVerifyButton(otp: String) {
-        print("Checking verification token: \(otp)")
-        // Firebase verification handling logic will connect here
+    func didTapVerifyButton(otp otpString: String) {
+        OKAuthService.shared.verifyOTPToken(with: otpString) { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success(let authResult):
+                print("🎉 Fully authenticated profile ID: \(authResult.user.uid)")
+                
+                // Display a beautiful final onboarding success overlay popup card
+                let alert = UIAlertController(title: "Authenticated!", message: "Successfully verified profile on Firebase infrastructure.", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "Enter Dashboard", style: .default))
+                self.present(alert, animated: true)
+                
+            case .failure(let error):
+                let alert = UIAlertController(title: "Invalid Token", message: error.localizedDescription, preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "Dismiss", style: .default))
+                self.present(alert, animated: true)
+            }
+        }
     }
-    
     func didTapResendCode() {
         print("Re-triggering validation code request...")
     }
