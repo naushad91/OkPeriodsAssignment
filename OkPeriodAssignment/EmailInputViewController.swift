@@ -16,8 +16,15 @@ final class EmailInputViewController: UIViewController {
         self.view = emailInputView
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // Hide the native navigation bar so only your custom button shows
+        navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         emailInputView.delegate = self
         
         // Auto-focus keyboard on view launch for premium UX
